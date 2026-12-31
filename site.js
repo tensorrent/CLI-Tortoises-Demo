@@ -22,14 +22,21 @@
 
   // the cast's voices: one at a time, from the game's own recordings
   var playing = null, btnOn = null;
+  function hush() {
+    if (playing) playing.pause();
+    if (btnOn) { btnOn.classList.remove("on"); btnOn.setAttribute("aria-pressed", "false"); }
+    playing = btnOn = null;
+  }
   document.querySelectorAll("[data-voice]").forEach(function (b) {
     b.addEventListener("click", function () {
-      if (btnOn === b && playing && !playing.paused) { playing.pause(); b.classList.remove("on"); btnOn = null; return; }
-      if (playing) playing.pause();
-      if (btnOn) btnOn.classList.remove("on");
-      playing = new Audio(b.getAttribute("data-voice")); btnOn = b; b.classList.add("on");
-      playing.addEventListener("ended", function () { b.classList.remove("on"); if (btnOn === b) btnOn = null; });
-      playing.play().catch(function () { b.classList.remove("on"); btnOn = null; });
+      var again = btnOn === b;
+      hush();
+      if (again) return;
+      // a clip that ends, fails or is cut off by the next one only ever clears itself
+      var clip = playing = new Audio(b.getAttribute("data-voice")), done = function () { if (playing === clip) hush(); };
+      btnOn = b; b.classList.add("on"); b.setAttribute("aria-pressed", "true");
+      clip.addEventListener("ended", done);
+      clip.play().catch(done);
     });
   });
 

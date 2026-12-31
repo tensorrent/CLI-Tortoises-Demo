@@ -86,7 +86,7 @@ nav .links a:hover{background:#ffffff14;color:var(--cream)}
   box-shadow:0 0 0 2px #000,0 22px 40px #000c,0 0 34px color-mix(in srgb,var(--c) 30%,transparent);transition:transform .25s}
 .fc img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:2px solid #000}
 .fc figcaption{padding:9px 12px 11px;background:linear-gradient(180deg,var(--cd),color-mix(in srgb,var(--cd) 50%,#000))}
-.fc figcaption small{display:block;font:800 .62rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.fc figcaption small{display:block;font:800 .62rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--cream))}
 .fc figcaption b{display:block;font:800 clamp(1rem,1.9vw,1.3rem)/1.05 var(--fh);text-transform:uppercase;color:var(--cream)}
 .fc.hearth{left:0;transform:rotate(-8deg) translateY(6%)}
 .fc.mire{--c:var(--mire);--cd:var(--mire-d);left:29.5%;top:0;z-index:2;transform:scale(1.06)}
@@ -127,7 +127,7 @@ section{padding-block:clamp(64px,10vw,116px)}
 .people header{display:flex;align-items:center;gap:14px;padding:14px 16px 12px;background:linear-gradient(180deg,var(--cd),color-mix(in srgb,var(--cd) 55%,#000))}
 .emblem{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3b2a1b,#0b0705 75%);border:3px solid var(--c);color:var(--c);box-shadow:0 0 0 2px #000}
 .emblem svg{width:26px;height:26px}
-.people .kind{font:800 .7rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.people .kind{font:800 .7rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--cream))}
 .people h3{font-size:clamp(1.4rem,2.3vw,1.7rem);text-transform:uppercase;line-height:1;margin:2px 0 3px}
 .people .leader{font:700 .88rem var(--fb);color:var(--dim)}
 .people .leader q{quotes:"“" "”";color:var(--cream)}
@@ -168,7 +168,7 @@ section{padding-block:clamp(64px,10vw,116px)}
 .act header{display:flex;gap:12px;align-items:center;padding:14px 16px;background:linear-gradient(180deg,var(--cd),color-mix(in srgb,var(--cd) 50%,#000))}
 .act header .emblem{width:44px;height:44px}
 .act header .emblem svg{width:22px;height:22px}
-.act .n{font:800 .7rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.act .n{font:800 .7rem var(--fb);letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--cream))}
 .act h3{font-size:1.5rem}
 .act .motto{font:700 .9rem var(--fb);font-style:italic;color:var(--dim)}
 .act ol{list-style:none;margin:0;padding:8px 10px 12px;display:grid;gap:4px;counter-reset:m}
@@ -247,8 +247,8 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:var(--faint)}
 
 /* a Play bar that stays in reach on a phone, once the hero's button has scrolled away */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,#0b070500,var(--wood0) 40%);transform:translateY(110%);transition:transform .25s}
-.dock.on{transform:none}
+  background:linear-gradient(180deg,#0b070500,var(--wood0) 40%);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.dock.on{transform:none;visibility:visible}
 .dock .btn{width:100%}
 
 @media (max-width:1020px){
@@ -585,7 +585,7 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:var(--faint)}
           <p>Free, in your browser, on your phone or a computer. It saves as you play.</p>
           <div class="ctas">
             <a class="btn big" id="play2" href="../game.html?demo#wartles" data-play><svg aria-hidden="true"><use href="#i-play"/></svg><span>Play free</span></a>
-            <button class="btn ghost" type="button" id="share">Share the link</button>
+            <button class="btn ghost" type="button" id="share" aria-live="polite">Share the link</button>
           </div>
           <p class="link"><span>Or tell a friend:</span><code id="url">is.gd/wartles</code></p>
         </div>

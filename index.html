@@ -13,6 +13,9 @@
 <meta property="og:title" content="CLI Tortoises: tame a tortoise, ride the islands, wake the sea">
 <meta property="og:description" content="A free creature-taming adventure. Every island is a turtle, and your tortoise remembers every choice you make together. Play in your browser on phone or computer.">
 <meta property="og:image" content="https://tensorrent.github.io/CLI-Tortoises-Demo/shots/island.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Riding a tortoise across Shellhaven, two tamed tortoises following">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#5cb7ef">
 <link rel="icon" type="image/png" href="brand/icon-128.png">
@@ -22,7 +25,7 @@
 :root{
   --ink:#241710;--ink2:#5b4636;--cream:#fff7e6;--sand:#f6e7c4;--sand2:#eed8a6;
   --sky1:#b6e6ff;--sky2:#62b9ef;--sky3:#2d84cc;--sea:#155a8f;--deep:#0c3a60;
-  --sun:#ffd23f;--pink:#ec1a8c;--pink2:#ff7cc0;--leaf:#5fb046;--rose:#ff6f91;
+  --sun:#ffd23f;--pink:#ec1a8c;--pinkt:#c0126f;--pink2:#ff7cc0;--leaf:#5fb046;--rose:#ff6f91;
   --fh:"Baloo 2",ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
   --fb:"Nunito",ui-rounded,"Segoe UI",system-ui,sans-serif;
   --r:22px;--line:3px;--lift:0 5px 0 var(--ink);
@@ -33,6 +36,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--sand);color:var(--ink);font:600 1.0625rem/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero :focus-visible,.final :focus-visible,footer :focus-visible{outline-color:#fff}
 p{margin:0}
 h1,h2,h3{font-family:var(--fh);font-weight:700;line-height:1.02;text-wrap:balance;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(2.4rem,4.3vw,3.6rem)}
@@ -43,7 +48,7 @@ h3{font-size:clamp(1.3rem,2.6vw,1.6rem);line-height:1.1}
 h1 em,h2 em{font-style:normal;color:var(--pink);display:block}
 .hero h1 em{color:var(--sun)}
 .wrap{max-width:1180px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
-.kicker{display:inline-flex;align-items:center;gap:.6em;font:900 .8rem var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.kicker{display:inline-flex;align-items:center;gap:.6em;font:900 .8rem var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--pinkt)}
 .kicker b{font:700 .95rem var(--fh);letter-spacing:0;color:var(--ink);background:var(--sun);border:2px solid var(--ink);border-radius:9px;padding:.05em .45em}
 .lede{font-size:clamp(1.1rem,2.2vw,1.28rem);line-height:1.5;max-width:31em}
 .dim{color:var(--ink2)}
@@ -143,14 +148,14 @@ section{padding-block:clamp(56px,9vw,104px)}
 .who{overflow:hidden;display:flex;flex-direction:column}
 .who img{aspect-ratio:4/3;object-fit:cover;width:100%;border-bottom:var(--line) solid var(--ink)}
 .who .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.who .role{font:900 .76rem var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
+.who .role{font:900 .76rem var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--pinkt)}
 .who q{font:600 1.05rem/1.45 var(--fb);quotes:"“" "”";color:var(--ink);margin:4px 0 10px}
 .hear{margin-top:auto;align-self:flex-start}
 .hear .bars{display:none;gap:2px;align-items:flex-end;height:1em}
 .hear .bars i{width:3px;background:currentColor;border-radius:2px;animation:eq .7s ease-in-out infinite}
 .hear .bars i:nth-child(2){animation-delay:.15s}.hear .bars i:nth-child(3){animation-delay:.3s}
 @keyframes eq{0%,100%{height:30%}50%{height:100%}}
-.hear.on{background:var(--pink);color:#fff}.hear.on .bars{display:inline-flex}.hear.on svg{display:none}
+.hear.on{background:var(--pinkt);color:#fff}.hear.on .bars{display:inline-flex}.hear.on svg{display:none}
 
 /* ---- the story: two chapters ---- */
 .story{background:var(--cream);border-block:var(--line) solid var(--ink)}
@@ -159,7 +164,7 @@ section{padding-block:clamp(56px,9vw,104px)}
 .chapter img{aspect-ratio:16/10;object-fit:cover;width:100%;border-bottom:var(--line) solid var(--ink)}
 .chapter .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px}
 .tag{align-self:flex-start;font:900 .72rem var(--fb);letter-spacing:.12em;text-transform:uppercase;padding:.3em .75em;border-radius:10px;border:2px solid var(--ink);background:var(--sun)}
-.tag.sea{background:#9fdcff}.tag.new{background:var(--pink);color:#fff}
+.tag.sea{background:#9fdcff}.tag.new{background:var(--pinkt);color:#fff}
 
 /* ---- more ways to play ---- */
 .modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
@@ -201,7 +206,7 @@ section{padding-block:clamp(56px,9vw,104px)}
 .faq details p{padding:0 20px 18px;color:var(--ink2);max-width:40em}
 
 /* ---- the last call ---- */
-.final{text-align:center;padding:clamp(34px,5vw,56px) clamp(20px,4vw,40px);background:var(--pink);color:#fff;position:relative;overflow:hidden}
+.final{text-align:center;padding:clamp(34px,5vw,56px) clamp(20px,4vw,40px);background:#d3167c;color:#fff;position:relative;overflow:hidden}
 .final h2{text-shadow:0 3px 0 var(--ink);margin-bottom:14px}
 .final h2 em{color:var(--sun)}
 .final p{max-width:30em;margin:0 auto;color:#fff5fb;font-size:1.15rem}
@@ -216,8 +221,8 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:#bfae97}
 
 /* a Play bar that stays in reach on a phone, once the hero's button has scrolled away */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));
-  background:linear-gradient(180deg,#f6e7c400,var(--sand) 38%);transform:translateY(110%);transition:transform .25s}
-.dock.on{transform:none}
+  background:linear-gradient(180deg,#f6e7c400,var(--sand) 38%);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.dock.on{transform:none;visibility:visible}
 .dock .btn{width:100%}
 
 @media (max-width:980px){
@@ -279,7 +284,7 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:#bfae97}
     </nav>
     <div class="hero-grid">
       <div class="copy">
-        <img class="badge" src="brand/cli-tortoises-logo.png" width="640" height="640" alt="C.L.I. Tortoises">
+        <img class="badge" src="brand/logo-256.webp" width="256" height="256" alt="C.L.I. Tortoises">
         <p class="pill">A free creature-taming adventure</p>
         <h1><span>Tame a tortoise.</span> <span>Ride the islands.</span> <em>Wake the sea.</em></h1>
         <p class="lede">Battle and tame wild tortoises on a sea where every island is a turtle. Yours remembers every choice
@@ -369,7 +374,7 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:#bfae97}
             <p class="role">Shellhaven's Elder</p>
             <h3>Elder Mossback</h3>
             <q>Ah… you're awake. Good. Most of Shellhaven isn't.</q>
-            <button class="btn sm hear" type="button" data-voice="audio/elder/e3fb3a03c.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear him</button>
+            <button class="btn sm hear" type="button" data-voice="audio/elder/e3fb3a03c.mp3" aria-pressed="false" aria-label="Hear him: Elder Mossback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear him</button>
           </div>
         </article>
         <article class="who card">
@@ -378,7 +383,7 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:#bfae97}
             <p class="role">The cleaning station</p>
             <h3>Dr. Snapwell</h3>
             <q>I clean what swims in: shells, beaks, the odd fin. The island-turtle is my biggest patient. Every morning, and never once a thank you.</q>
-            <button class="btn sm hear" type="button" data-voice="audio/shrimp/e4a98b41d.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear him</button>
+            <button class="btn sm hear" type="button" data-voice="audio/shrimp/e4a98b41d.mp3" aria-pressed="false" aria-label="Hear him: Dr. Snapwell"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear him</button>
           </div>
         </article>
         <article class="who card">
@@ -387,7 +392,7 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:#bfae97}
             <p class="role">Keeper of the bells</p>
             <h3>Old Pagurus</h3>
             <q>Oh! A walker. On my harbour! Well, it's not much of a harbour now, with the sea gone off and left it.</q>
-            <button class="btn sm hear" type="button" data-voice="audio/pagurus/ed2262b7c.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear him</button>
+            <button class="btn sm hear" type="button" data-voice="audio/pagurus/ed2262b7c.mp3" aria-pressed="false" aria-label="Hear him: Old Pagurus"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear him</button>
           </div>
         </article>
         <article class="who card">
@@ -396,7 +401,7 @@ footer .credits{flex-basis:100%;font:600 .8rem/1.5 var(--fb);color:#bfae97}
             <p class="role">The oldest turtle</p>
             <h3>Old Deepbreath</h3>
             <q>Ahh. Small ones, on my back again. It has been a long time.</q>
-            <button class="btn sm hear" type="button" data-voice="audio/deep/e6c7d8b25.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear her</button>
+            <button class="btn sm hear" type="button" data-voice="audio/deep/e6c7d8b25.mp3" aria-pressed="false" aria-label="Hear her: Old Deepbreath"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Hear her</button>
           </div>
         </article>
       </div>

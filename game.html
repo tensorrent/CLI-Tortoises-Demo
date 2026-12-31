@@ -6,11 +6,39 @@
 <meta name="theme-color" content="#ff1a9c">
 <link rel="icon" type="image/png" href="./brand/icon-128.png">
 <link rel="apple-touch-icon" href="./brand/icon-128.png">
-<title>CLI Tortoises</title>
+<title>Play CLI Tortoises</title>
+<meta name="description" content="Play CLI Tortoises free in your browser: tame wild tortoises and ride out across a sea where every island is a turtle. Phone or computer.">
+<link rel="canonical" href="https://tensorrent.github.io/CLI-Tortoises-Demo/game.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Play CLI Tortoises">
+<meta property="og:description" content="A free creature-taming adventure in your browser. Every island is a turtle, and your tortoise remembers every choice you make together.">
+<meta property="og:image" content="https://tensorrent.github.io/CLI-Tortoises-Demo/shots/island.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* the page around the game: seen until the game draws its own splash (#boot), and if it can't start */
+html{background:#0a1320}
+#page-shell{position:fixed;inset:0;z-index:-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;
+  background:#0a1320;color:#e9d9c3;font:800 16px/1.45 Nunito,ui-rounded,"Segoe UI",system-ui,sans-serif}
+#page-shell.stuck{z-index:60}
+#page-shell p{margin:0;max-width:30em}
+#page-shell-p{font-weight:600}
+#page-shell-t{font-size:1.15em}
+#page-shell a{color:#ffd23f;padding:10px 6px}
+#page-shell .page-shell-btn{display:inline-block;background:#ffd23f;color:#241710;border-radius:14px;padding:10px 20px;text-decoration:none;margin-right:10px}
+#page-shell a:focus-visible,.gfxmsg a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#page-shell-ways:not([hidden]){margin-top:10px}
+/* the game's "3D graphics are switched off" card sits under its splash by default, so nobody could see it */
+#boot~.gfxmsg.on{z-index:60}
+body>#boot{color:#e9d9c3}
+</style>
+  <script src="./game-shell.js"></script>
   <script type="module" crossorigin src="./assets/game-uCR9Oaix.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/vendor-DCYhLfjL.js">
   <link rel="stylesheet" crossorigin href="./assets/vendor-CA0QO0vI.css">
 </head>
 <body>
+<div id="page-shell" role="status"><img src="./brand/icon-128.png" alt="" width="96" height="96"><p id="page-shell-t">Loading CLI Tortoises…</p><p id="page-shell-p"></p>
+<p id="page-shell-ways" hidden><a class="page-shell-btn" href="">Try again</a> <a href="./">Back to CLI Tortoises</a></p></div>
+<noscript><style>#page-shell{display:none}</style><p style="color:#e9d9c3;font:600 18px/1.5 system-ui,sans-serif;padding:24px;text-align:center">CLI Tortoises needs JavaScript to run. Turn it on for this site and reload, or <a style="color:#ffd23f" href="./">go back</a>.</p></noscript>
 </body>
 </html>
